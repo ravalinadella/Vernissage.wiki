@@ -1,12 +1,12 @@
 # About
 
-Vernissage is derived from a French word meaning “preview of an art exhibition”. Our vernissage service offers APIs to create preview for a given URL. Below is an example of how preview of a URL looks like (it depends on how clients consuming the API display it):
+Vernissage is derived from a French word meaning “preview of an art exhibition”. Our vernissage service offers APIs to create preview for a given URL. Below is an example of how preview of a URL looks like after consuming our APIs:
 
-Sample preview for the URL: http://www.ciscolive.com/us/
+Sample preview for the URL: http://www.ciscolive.com/us
 
 [[images/vernissage.png]]
  
-Our API gives JSON response, which includes title, description, thumbnail and the original URL, consuming which something similar to the above could be developed.
+Our API gives JSON response, which includes title, description, thumbnail URL and the original URL, consuming which something similar to the above could be developed.
 
 # Vernissage Apis
 
@@ -15,7 +15,7 @@ Our API gives JSON response, which includes title, description, thumbnail and th
 **Request param:** 
 * **url** : URI (required)
 
-        http://vernissage.herokuapp.com/preview?url=http://www.ciscolive.com/us/
+        http://vernissage.herokuapp.com/preview?url=http://www.ciscolive.com/us
 
 ### Sample GET Preview Response:
 
@@ -35,13 +35,13 @@ The GET preview request with the request param “enableSuggestions=true”, giv
 * **url**: URI (required)
 * **enableSuggestions**: boolean (optional, by default false)
 
-        http://vernissage.herokuapp.com/preview?url=http://www.ciscolive.com/us/&enableSuggestions=true
+        http://vernissage.herokuapp.com/preview?url=http://www.ciscolive.com/us&enableSuggestions=true
 
 ### Sample GET Preview Response with Suggestions:
 
     {
 	"title": "Cisco Live 2016 Las Vegas - July 10-14, 2016",
-	"description": "Cisco Live US 2016 is the industry's premier education and training event for IT, networking, and communications professionals.",
+	"description": "Cisco Live US 2016 is the industry's premier education and training event for IT, networking, and     communications professionals.",
 	"image_url": "http://www.ciscolive.com/us/wp-content/themes/cisco/dcc/cisco-live-las-vegas-2016-960x450.jpg",
 	"original_url": "http://www.ciscolive.com/us/",
 	"related_links": [{
@@ -58,7 +58,7 @@ The GET preview request with the request param “enableSuggestions=true”, giv
 
 ### Sample POST multi preview Request:
 
-This Api returns back a list of preview responses, given a list of urls in the request. This will be a POST request due to maximum number of characters in a URL restriction in the browsers. We could either do a curl request to this Api or use any REST client by providing a list of URLs
+This Api returns back an array of Preview JSON response, given a list of urls in the request. This will be a POST request due to restriction in maximum number of characters in a URL in browsers. We could either do a curl request to this Api or use any REST client by providing a list of URLs
 
 **Request Body:**
 * **url** : list
@@ -66,7 +66,7 @@ This Api returns back a list of preview responses, given a list of urls in the r
 **Request Param:**
 * **enableSuggestions**: boolean (by default false)
 
-        curl  -s -i -X POST -H "Content-Type: application/json" -d '[{"url": "http://www.ciscolive.com/us/"},{"url":"https://www.youtube.com/watch?v=A8eW3geQmes"}]}' https://vernissage.herokuapp.com/preview?enableSuggestions=true)
+        curl  -s -i -X POST -H "Content-Type: application/json" -d '[{"url": "http://www.ciscolive.com/us/"},{"url":"https://www.youtube.com/watch?v=A8eW3geQmes"}]}' https://vernissage.herokuapp.com/preview?enableSuggestions=true
 
 ### Sample POST multi preview Response:
 
