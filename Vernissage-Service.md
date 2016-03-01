@@ -18,9 +18,10 @@ Our API gives JSON response, which includes title, description, thumbnail and th
 
 ### Sample GET Preview Request:
 
-    http://vernissage.herokuapp.com/preview?url=http://www.ciscolive.com/us/
+**Request param:** 
+* **url** : URI (required)
 
-**Request param:** url : URI
+        http://vernissage.herokuapp.com/preview?url=http://www.ciscolive.com/us/
 
 ### Sample GET Preview Response:
 
@@ -65,11 +66,13 @@ The GET preview request with the request param “enableSuggestions=true”, giv
 
 This Api returns back a list of preview responses, given a list of urls in the request. This will be a POST request due to maximum number of characters in a URL restriction in the browsers. We could either do a curl request to this Api or use any REST client by providing a list of URLs
 
-    curl  -s -i -X POST -H "Content-Type: application/json" -d '[{"url": "http://www.ciscolive.com/us/"},{"url":"https://www.youtube.com/watch?v=A8eW3geQmes"}]}' https://vernissage.herokuapp.com/preview?enableSuggestions=true
+**Request Body:**
+* **url** : list
 
-**Request Body: ** url : list
+**Request Param:**
+* **enableSuggestions**: boolean (by default false)
 
-**Request Param: ** enableSuggestions: boolean (by default false)
+        curl  -s -i -X POST -H "Content-Type: application/json" -d '[{"url": "http://www.ciscolive.com/us/"},{"url":"https://www.youtube.com/watch?v=A8eW3geQmes"}]}' https://vernissage.herokuapp.com/preview?enableSuggestions=true)
 
 ### Sample POST multi preview Response:
 
@@ -104,5 +107,3 @@ This Api returns back a list of preview responses, given a list of urls in the r
 		"url": "https://www.youtube.com/watch?v=3CgKREdeoec"
 	}]
     }]
-
-
