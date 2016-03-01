@@ -4,15 +4,9 @@ Vernissage is derived from a French word meaning “preview of an art exhibition
 
 Sample preview for the URL: http://www.ciscolive.com/us/
 
-
+[[images/vernissage.png]]
  
-
- 
-
 Our API gives JSON response, which includes title, description, thumbnail and the original URL, consuming which something similar to the above could be developed.
-
-
-**Team Members :** Vaibhav Bhatnagar(vaibbhat@cisco.com), Ravali Nadella(rnadella@cisco.com)
 
 # Vernissage Apis
 
@@ -107,3 +101,7 @@ This Api returns back a list of preview responses, given a list of urls in the r
 		"url": "https://www.youtube.com/watch?v=3CgKREdeoec"
 	}]
     }]
+
+### **Contributors:** <br> 
+Vaibhav Bhatnagar (vaibbhat@cisco.com) <br>
+Ravali Nadella (rnadella@cisco.com)
