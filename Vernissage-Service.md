@@ -15,7 +15,7 @@ Our API gives JSON response, which includes title, description, thumbnail URL an
 **Request param:** 
 * **url** : URI (required)
 
-        http://vernissage.herokuapp.com/preview?url=http://www.ciscolive.com/us
+        GET http://vernissage.herokuapp.com/preview?url=http://www.ciscolive.com/us
 
 ### Sample GET Preview Response:
 
@@ -35,7 +35,7 @@ The GET preview request with the request param “enableSuggestions=true”, giv
 * **url**: URI (required)
 * **enableSuggestions**: boolean (optional, by default false)
 
-        http://vernissage.herokuapp.com/preview?url=http://www.ciscolive.com/us&enableSuggestions=true
+        GET http://vernissage.herokuapp.com/preview?url=http://www.ciscolive.com/us&enableSuggestions=true
 
 ### Sample GET Preview Response with Suggestions:
 
